@@ -92,10 +92,6 @@ export default function Entrenadores() {
     }
   }
 
-  const usuariosEntrenadores = usuarios.filter(
-    (usuario) => usuario.rol === 'entrenador' && usuario.estado === 'activo'
-  );
-
   return (
     <>
       <section className="tarjeta formulario">
@@ -113,7 +109,7 @@ export default function Entrenadores() {
                 .filter((usuario) => usuario.rol === 'entrenador')
                 .map((usuario) => (
                   <option key={usuario.id} value={usuario.id}>
-                    {usuario.nombre} ({usuario.correo}){usuario.estado !== 'activo' ? ' · inactivo' : ''}
+                    {usuario.nombre || usuario.correo}
                   </option>
                 ))}
             </select>

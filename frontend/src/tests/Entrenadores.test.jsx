@@ -54,6 +54,9 @@ describe('Gestión de entrenadores', () => {
     render(<Entrenadores />);
     await screen.findByText('ana@local');
 
+    expect(screen.getByRole('option', { name: 'Ana Torres' })).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Ana Torres (ana@local)' })).not.toBeInTheDocument();
+
     fireEvent.change(screen.getByLabelText('Usuario con rol entrenador *'), {
       target: { value: '9' },
     });
