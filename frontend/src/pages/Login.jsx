@@ -65,7 +65,12 @@ export default function Login() {
             onAnimationEnd={terminarAnimacion}
           >
             <div className="login-logo aparecer" style={{ '--orden': 0 }}>
-              <img src="/img/gymaccess-logo.png" alt="Logo de GymAccess" width="64" height="64" />
+              <img
+                src="/img/gymaccess-logo-horizontal.png"
+                alt="Logo de GymAccess"
+                width="784"
+                height="563"
+              />
             </div>
             <h1 className="aparecer" style={{ '--orden': 1 }}>Iniciar sesión</h1>
             <p className="textosuave aparecer" style={{ '--orden': 2 }}>Sistema de Gestión para Gimnasio</p>

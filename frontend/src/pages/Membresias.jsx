@@ -5,9 +5,9 @@ import { Link } from 'react-router-dom';
 import { pedir } from '../services/api.js';
 
 function formatearMoneda(valor) {
-  return Number(valor ?? 0).toLocaleString('es-GT', {
+  return Number(valor ?? 0).toLocaleString('es-MX', {
     style: 'currency',
-    currency: 'GTQ',
+    currency: 'MXN',
     minimumFractionDigits: 2,
   });
 }
