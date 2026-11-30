@@ -1,12 +1,14 @@
-/* Sistema de diseño Dark Fitness & Warm Orange Accent (Gimnasio). */
+/* Sistema de diseño Dark Fitness & Soft Red Accent (Gimnasio). */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
   --bg-dark: #0a0b0e;
   --bg-card: rgba(255, 255, 255, 0.03);
-  --accent-orange: #f05a24;
-  --accent-orange-glow: rgba(240, 90, 36, 0.35);
+  /* Acento rojo suave: cambiar estas tres variables cambia el color de toda la app. */
+  --color-acento: #e0525e;
+  --color-acento-oscuro: #c2414d;
+  --color-acento-brillo: rgba(224, 82, 94, 0.3);
   --text-primary: #ffffff;
   --text-secondary: #9ca3af;
   --border-light: rgba(255, 255, 255, 0.08);
@@ -34,7 +36,8 @@ body {
   margin: 0;
   font-family: var(--tipografia);
   color: var(--text-primary);
-  background: radial-gradient(circle at 50% 0%, rgba(240, 90, 36, 0.12) 0%, #0a0b0e 65%);
+  /* El color sólido de base evita que el degradado translúcido deje ver el blanco del navegador. */
+  background: radial-gradient(circle at 50% 0%, rgba(224, 82, 94, 0.12) 0%, #0a0b0e 65%) #0a0b0e;
   background-attachment: fixed;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -67,19 +70,19 @@ button {
   font-family: inherit;
   font-weight: 600;
   font-size: 0.95rem;
-  background: var(--accent-orange);
+  background: var(--color-acento);
   color: #fff;
   border: none;
   border-radius: var(--radio-pill);
   padding: 0.65rem 1.5rem;
-  box-shadow: 0 4px 15px var(--accent-orange-glow);
+  box-shadow: 0 4px 15px var(--color-acento-brillo);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px var(--accent-orange-glow);
+  box-shadow: 0 8px 22px var(--color-acento-brillo);
 }
 
 button:active {
@@ -125,8 +128,8 @@ select {
 input:focus,
 select:focus {
   outline: none;
-  border-color: var(--accent-orange);
-  box-shadow: 0 0 0 3px var(--accent-orange-glow);
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 3px var(--color-acento-brillo);
 }
 
 input::placeholder {
@@ -371,7 +374,7 @@ table.tabla {
 .navbar-marca svg {
   width: 22px;
   height: 22px;
-  color: var(--accent-orange);
+  color: var(--color-acento);
   flex-shrink: 0;
 }
 
@@ -400,9 +403,9 @@ table.tabla {
 }
 
 .navbar-enlace.activo {
-  background: var(--accent-orange);
+  background: var(--color-acento);
   color: #fff;
-  box-shadow: 0 4px 15px var(--accent-orange-glow);
+  box-shadow: 0 4px 15px var(--color-acento-brillo);
 }
 
 .navbar-acciones {
@@ -481,7 +484,7 @@ table.tabla {
 .kpi:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
-  border-color: var(--accent-orange-glow);
+  border-color: var(--color-acento-brillo);
 }
 
 .kpi-etiqueta {
@@ -595,25 +598,206 @@ table.tabla {
 
 .contenedor-login {
   min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+}
+
+/* Panel con la foto del gimnasio y un velo rojo translúcido. */
+.login-imagen {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 3rem;
+}
+
+.login-imagen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/img/login-gimnasio.jpg') center / cover no-repeat;
+  animation: zoom-lento 22s ease-in-out infinite alternate;
+}
+
+.login-imagen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(160deg, rgba(224, 82, 94, 0.45) 0%, rgba(10, 11, 14, 0.25) 45%, rgba(10, 11, 14, 0.92) 100%);
+}
+
+.login-lema {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  animation: entrar 0.9s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.login-lema h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.login-lema h2 span {
+  color: var(--color-acento);
+}
+
+.login-lema p {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+.login-panel {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--espaciado-md);
+  padding: var(--espaciado-xl) var(--espaciado-md);
+}
+
+.login-entrada {
+  width: 100%;
+  max-width: 400px;
+  animation: entrar 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .formulario-login {
   width: 100%;
-  max-width: 400px;
   padding: 2.25rem;
+  backdrop-filter: blur(14px);
+}
+
+/* Al aparecer un error, la tarjeta se sacude un poco. */
+.formulario-login.con-error {
+  animation: sacudir 0.45s ease both;
+}
+
+.login-logo {
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--espaciado-md);
+}
+
+/* El logo oficial es circular: la sombra sigue su forma y late suavemente. */
+.login-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 8px 24px var(--color-acento-brillo);
+  animation: latido 2.8s ease-in-out infinite;
 }
 
 .formulario-login h1 {
   margin-bottom: 0.25rem;
 }
 
+/* Los elementos del formulario aparecen escalonados. */
+.formulario-login .aparecer {
+  animation: entrar 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.15s + var(--orden, 0) * 0.08s);
+}
+
 .formulario-login button {
   width: 100%;
   margin-top: var(--espaciado-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.formulario-login button:hover:not(:disabled) {
+  background: var(--color-acento-oscuro);
+}
+
+.girador {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes zoom-lento {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes sacudir {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* En pantallas angostas la foto pasa a ser el fondo detrás de la tarjeta. */
+@media (max-width: 860px) {
+  .contenedor-login {
+    grid-template-columns: 1fr;
+    position: relative;
+  }
+
+  .login-imagen {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+  }
+
+  .login-lema {
+    display: none;
+  }
+
+  .login-panel {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+  }
+
+  .formulario-login {
+    background: rgba(10, 11, 14, 0.72);
+  }
+}
+
+/* Respeta a quien tiene desactivadas las animaciones en su sistema. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ---------- Adaptación a pantallas pequeñas ---------- */
@@ -767,8 +951,8 @@ table.tabla {
 }
 
 .tipo-card.seleccionado {
-  border-color: var(--accent-orange);
-  box-shadow: 0 0 0 1px var(--accent-orange-glow);
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 1px var(--color-acento-brillo);
 }
 
 .tipo-card-cabecera {
@@ -789,7 +973,7 @@ table.tabla {
 }
 
 .tipo-precio {
-  color: var(--accent-orange);
+  color: var(--color-acento);
   font-size: 1.35rem;
   font-weight: 800;
 }
