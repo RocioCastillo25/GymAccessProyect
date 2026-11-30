@@ -553,6 +553,13 @@ table.tabla {
   pointer-events: none;
 }
 
+.selector-camara {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: var(--espaciado-md);
+}
+
 .captura-facial .acciones {
   margin-top: var(--espaciado-md);
 }
@@ -638,6 +645,10 @@ table.tabla {
   animation: entrar 0.9s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+.escaner-visor {
+  position: relative;
+}
+
 .escaner-marco {
   position: relative;
   width: 210px;
@@ -702,7 +713,7 @@ table.tabla {
 /* Ondas de señal, como las del logo, que salen del escáner. */
 .escaner-ondas span {
   position: absolute;
-  top: 115px;
+  top: 50%;
   left: 50%;
   width: 210px;
   height: 210px;
@@ -994,8 +1005,7 @@ table.tabla {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
-  box-shadow: 0 8px 24px var(--color-acento-brillo);
+  filter: drop-shadow(0 6px 16px var(--color-acento-brillo));
   animation: latido 2.8s ease-in-out infinite;
 }
 
@@ -1225,18 +1235,124 @@ table.tabla {
   }
 }
 
-/* En pantallas angostas la foto pasa a ser el fondo detrás de la tarjeta. */
+/* Laptops medianas: los avisos pasan a una fila bajo el escáner para no taparlo. */
+@media (max-width: 1200px) {
+  .escena-avisos {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    max-width: 360px;
+  }
+
+  .escena-avisos li {
+    position: static;
+  }
+
+  .login-lema h2 {
+    font-size: 2rem;
+  }
+}
+
+/* Laptops de poca altura: el escáner se achica para que todo entre sin scroll. */
+@media (min-width: 861px) and (max-height: 760px) {
+  .login-escena {
+    gap: 1.25rem;
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .escaner-visor {
+    zoom: 0.8;
+  }
+}
+
+/* Celulares y tablets: la escena se vuelve una franja compacta sobre la tarjeta. */
 @media (max-width: 860px) {
+  /* Franja del escáner y tarjeta quedan juntas y centradas; las luces cubren toda la pantalla. */
   .contenedor-login {
-    grid-template-columns: 1fr;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--espaciado-md) 0;
   }
 
   .login-escena {
+    z-index: 1;
+    overflow: visible;
+    flex-direction: row;
+    justify-content: center;
+    padding: 1.25rem 1rem 0;
+    gap: 0;
+    background: transparent;
+    border-right: 0;
+  }
+
+  .escena-rejilla,
+  .escena-avisos,
+  .login-lema {
     display: none;
   }
 
+  .escaner {
+    margin-top: 0;
+    flex-direction: row;
+    gap: 0.9rem;
+  }
+
+  .escaner-visor {
+    zoom: 0.34;
+  }
+
+  .escaner-estado {
+    min-width: 175px;
+    height: 2rem;
+  }
+
+  .estado {
+    font-size: 0.82rem;
+  }
+
   .login-panel {
-    min-height: 100vh;
+    position: static;
+    overflow: visible;
+    padding: var(--espaciado-md);
+  }
+
+  .formulario-login {
+    padding: 1.5rem;
+  }
+
+  .login-logo {
+    width: 112px;
+  }
+}
+
+/* Celulares de poca altura: todo se compacta para que el botón quede a la vista. */
+@media (max-width: 860px) and (max-height: 680px) {
+  .contenedor-login {
+    padding: var(--espaciado-sm) 0;
+  }
+
+  .login-escena {
+    padding-top: 0.5rem;
+  }
+
+  .formulario-login {
+    padding: 1.25rem;
+  }
+
+  .login-logo {
+    width: 88px;
+    margin-bottom: var(--espaciado-sm);
+  }
+
+  .formulario-login .campo {
+    margin-bottom: 0.75rem;
   }
 }
 

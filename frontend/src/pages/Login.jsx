@@ -60,31 +60,33 @@ export default function Login() {
         <div className="escena-rejilla" />
 
         <div className="escaner">
-          <div className="escaner-ondas">
-            <span />
-            <span />
-            <span />
-          </div>
+          <div className="escaner-visor">
+            <div className="escaner-ondas">
+              <span />
+              <span />
+              <span />
+            </div>
 
-          <div className="escaner-marco">
-            <i className="esquina sup-izq" />
-            <i className="esquina sup-der" />
-            <i className="esquina inf-izq" />
-            <i className="esquina inf-der" />
+            <div className="escaner-marco">
+              <i className="esquina sup-izq" />
+              <i className="esquina sup-der" />
+              <i className="esquina inf-izq" />
+              <i className="esquina inf-der" />
 
-            <svg className="escaner-rostro" viewBox="0 0 120 140">
-              <ellipse cx="60" cy="52" rx="28" ry="34" />
-              <path d="M14 138c4-26 22-40 46-40s42 14 46 40" />
-              <g className="puntos">
-                <circle cx="49" cy="48" r="2.2" />
-                <circle cx="71" cy="48" r="2.2" />
-                <circle cx="60" cy="60" r="2.2" />
-                <circle cx="51" cy="71" r="2.2" />
-                <circle cx="69" cy="71" r="2.2" />
-              </g>
-            </svg>
+              <svg className="escaner-rostro" viewBox="0 0 120 140">
+                <ellipse cx="60" cy="52" rx="28" ry="34" />
+                <path d="M14 138c4-26 22-40 46-40s42 14 46 40" />
+                <g className="puntos">
+                  <circle cx="49" cy="48" r="2.2" />
+                  <circle cx="71" cy="48" r="2.2" />
+                  <circle cx="60" cy="60" r="2.2" />
+                  <circle cx="51" cy="71" r="2.2" />
+                  <circle cx="69" cy="71" r="2.2" />
+                </g>
+              </svg>
 
-            <span className="escaner-laser" />
+              <span className="escaner-laser" />
+            </div>
           </div>
 
           <div className="escaner-estado">
