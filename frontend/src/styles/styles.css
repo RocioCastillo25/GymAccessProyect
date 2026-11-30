@@ -36,7 +36,8 @@ body {
   margin: 0;
   font-family: var(--tipografia);
   color: var(--text-primary);
-  background: radial-gradient(circle at 50% 0%, rgba(224, 82, 94, 0.12) 0%, #0a0b0e 65%);
+  /* El color sólido de base evita que el degradado translúcido deje ver el blanco del navegador. */
+  background: radial-gradient(circle at 50% 0%, rgba(224, 82, 94, 0.12) 0%, #0a0b0e 65%) #0a0b0e;
   background-attachment: fixed;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
