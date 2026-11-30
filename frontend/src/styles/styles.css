@@ -598,35 +598,212 @@ table.tabla {
   grid-template-columns: 1.15fr 1fr;
 }
 
-/* Panel con la foto del gimnasio y un velo rojo translúcido. */
-.login-imagen {
+/* Panel izquierdo: escena animada que muestra lo que hace la app. */
+.login-escena {
   position: relative;
   overflow: hidden;
   display: flex;
-  align-items: flex-end;
-  padding: 3rem;
-}
-
-.login-imagen::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/img/login-gimnasio.jpg') center / cover no-repeat;
-  animation: zoom-lento 22s ease-in-out infinite alternate;
-}
-
-.login-imagen::after {
-  content: '';
-  position: absolute;
-  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 4rem 3rem 3rem;
   background:
-    linear-gradient(160deg, rgba(224, 82, 94, 0.45) 0%, rgba(10, 11, 14, 0.25) 45%, rgba(10, 11, 14, 0.92) 100%);
+    radial-gradient(circle at 50% 35%, rgba(224, 82, 94, 0.22) 0%, transparent 55%),
+    linear-gradient(160deg, #15161b 0%, #0a0b0e 100%);
+  border-right: 1px solid var(--border-light);
 }
+
+/* Rejilla tenue que avanza lentamente, como un piso de control. */
+.escena-rejilla {
+  position: absolute;
+  inset: -40px;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 75%);
+  animation: avanzar-rejilla 8s linear infinite;
+}
+
+/* ---- Escáner de reconocimiento facial (control de acceso) ---- */
+.escaner {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  animation: entrar 0.9s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.escaner-marco {
+  position: relative;
+  width: 210px;
+  height: 230px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.025);
+  overflow: hidden;
+}
+
+.esquina {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--color-acento);
+  animation: color-escaneo 6s ease-in-out infinite;
+}
+
+.sup-izq { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 18px; }
+.sup-der { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 18px; }
+.inf-izq { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 18px; }
+.inf-der { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 18px; }
+
+.escaner-rostro {
+  position: absolute;
+  top: 28px;
+  left: 30px;
+  width: calc(100% - 60px);
+  height: calc(100% - 28px);
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 2;
+  animation: trazo-rostro 6s ease-in-out infinite;
+}
+
+.escaner-rostro .puntos circle {
+  fill: var(--color-acento);
+  stroke: none;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: punto-rostro 6s ease-in-out infinite;
+}
+
+.escaner-rostro .puntos circle:nth-child(2) { animation-delay: 0.15s; }
+.escaner-rostro .puntos circle:nth-child(3) { animation-delay: 0.3s; }
+.escaner-rostro .puntos circle:nth-child(4) { animation-delay: 0.45s; }
+.escaner-rostro .puntos circle:nth-child(5) { animation-delay: 0.6s; }
+
+/* Línea láser que recorre el rostro de arriba abajo. */
+.escaner-laser {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 4%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-acento);
+  box-shadow: 0 0 14px 3px var(--color-acento-brillo), 0 0 30px var(--color-acento);
+  animation: barrer 6s ease-in-out infinite;
+}
+
+/* Ondas de señal, como las del logo, que salen del escáner. */
+.escaner-ondas span {
+  position: absolute;
+  top: 115px;
+  left: 50%;
+  width: 210px;
+  height: 210px;
+  margin: -105px 0 0 -105px;
+  border: 2px solid var(--color-acento);
+  border-radius: 50%;
+  opacity: 0;
+  animation: onda 3s ease-out infinite;
+}
+
+.escaner-ondas span:nth-child(2) { animation-delay: 1s; }
+.escaner-ondas span:nth-child(3) { animation-delay: 2s; }
+
+/* Estado del acceso: alterna entre verificando y concedido. */
+.escaner-estado {
+  position: relative;
+  height: 2.2rem;
+  min-width: 220px;
+}
+
+.estado {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radio-pill);
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.estado.verificando {
+  color: var(--text-primary);
+  background: rgba(224, 82, 94, 0.15);
+  border: 1px solid rgba(224, 82, 94, 0.4);
+  animation: estado-verificando 6s ease-in-out infinite;
+}
+
+.estado.concedido {
+  color: var(--color-exito);
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  opacity: 0;
+  animation: estado-concedido 6s ease-in-out infinite;
+}
+
+/* ---- Avisos flotantes de las funciones de la app ---- */
+.escena-avisos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.escena-avisos li {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: var(--radio-pill);
+  background: rgba(20, 21, 27, 0.85);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  animation:
+    aviso-entrar 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    aviso-flotar 5s ease-in-out infinite alternate;
+  animation-delay:
+    calc(0.8s + var(--orden) * 0.35s),
+    calc(var(--orden) * -1.2s);
+}
+
+.escena-avisos b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  color: #fff;
+  background: var(--color-acento);
+}
+
+.escena-avisos li:nth-child(1) { top: 12%; left: 7%; }
+.escena-avisos li:nth-child(2) { top: 20%; right: 7%; }
+.escena-avisos li:nth-child(3) { top: 46%; left: 5%; }
+.escena-avisos li:nth-child(4) { top: 40%; right: 5%; }
+
+.escena-avisos li:nth-child(1) b { background: var(--color-exito); color: #0a0b0e; }
+.escena-avisos li:nth-child(2) b { background: var(--color-advertencia); color: #0a0b0e; }
 
 .login-lema {
   position: relative;
   z-index: 1;
+  align-self: flex-start;
   max-width: 420px;
+  margin-top: auto;
   animation: entrar 0.9s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
@@ -637,16 +814,48 @@ table.tabla {
   margin-bottom: 0.5rem;
 }
 
-.login-lema h2 span {
+.login-lema h2 .acento {
+  position: relative;
   color: var(--color-acento);
+}
+
+/* Cada línea del lema sube desde detrás de una máscara. */
+.login-lema .linea {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+}
+
+.login-lema .linea > span {
+  display: inline-block;
+  animation: revelar-linea 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.35s + var(--orden, 0) * 0.15s);
+}
+
+/* Subrayado que se dibuja bajo "gestiona fácil." */
+.login-lema h2 .acento::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-acento);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: dibujar-linea 0.7s 1.2s cubic-bezier(0.6, 0, 0.2, 1) forwards;
 }
 
 .login-lema p {
   color: rgba(255, 255, 255, 0.8);
   margin: 0;
+  animation: entrar 0.8s 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .login-panel {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -654,15 +863,121 @@ table.tabla {
 }
 
 .login-entrada {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 400px;
   animation: entrar 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .formulario-login {
+  position: relative;
   width: 100%;
   padding: 2.25rem;
   backdrop-filter: blur(14px);
+}
+
+/* La tarjeta de login no flota al pasar el mouse: ya tiene su propio movimiento. */
+.formulario-login:hover {
+  transform: none;
+}
+
+/* Destello rojo que recorre el borde de la tarjeta. */
+.formulario-login::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--angulo-borde),
+    transparent 0%,
+    transparent 70%,
+    var(--color-acento) 85%,
+    transparent 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: girar-borde 6s linear infinite;
+  pointer-events: none;
+}
+
+/* Orbes de luz que flotan detrás de la tarjeta. */
+.login-orbes span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.45;
+  animation: flotar 14s ease-in-out infinite alternate;
+}
+
+.login-orbes span:nth-child(1) {
+  width: 280px;
+  height: 280px;
+  top: 8%;
+  left: 10%;
+  background: var(--color-acento);
+}
+
+.login-orbes span:nth-child(2) {
+  width: 220px;
+  height: 220px;
+  bottom: 6%;
+  right: 8%;
+  background: var(--color-acento-oscuro);
+  animation-duration: 18s;
+  animation-delay: -6s;
+}
+
+.login-orbes span:nth-child(3) {
+  width: 160px;
+  height: 160px;
+  top: 55%;
+  left: 45%;
+  background: #7c2d36;
+  opacity: 0.35;
+  animation-duration: 11s;
+  animation-delay: -3s;
+}
+
+/* La etiqueta del campo activo se ilumina. */
+.formulario-login .campo label {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.formulario-login .campo:focus-within label {
+  color: var(--color-acento);
+  transform: translateX(3px);
+}
+
+.formulario-login .mensaje-error {
+  animation: aparecer-error 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Al iniciar sesión con éxito, la tarjeta brilla en verde y se despide. */
+.formulario-login.con-exito {
+  animation: despedir 0.75s cubic-bezier(0.6, 0, 0.4, 1) both;
+}
+
+.formulario-login button.boton-exito,
+.formulario-login button.boton-exito:disabled {
+  background: var(--color-exito);
+  color: #0a0b0e;
+  box-shadow: 0 6px 20px rgba(74, 222, 128, 0.35);
+}
+
+.check {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: dibujar-check 0.35s 0.05s ease-out forwards;
 }
 
 /* Al aparecer un error, la tarjeta se sacude un poco. */
@@ -695,6 +1010,8 @@ table.tabla {
 }
 
 .formulario-login button {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   margin-top: var(--espaciado-sm);
   display: inline-flex;
@@ -705,6 +1022,27 @@ table.tabla {
 
 .formulario-login button:hover:not(:disabled) {
   background: var(--color-acento-oscuro);
+}
+
+/* Reflejo de luz que cruza el botón al pasar el mouse. */
+.formulario-login button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.formulario-login button:hover:not(:disabled)::after {
+  animation: reflejo 0.8s ease;
+}
+
+.formulario-login button:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .girador {
@@ -727,13 +1065,145 @@ table.tabla {
   }
 }
 
-@keyframes zoom-lento {
+@property --angulo-borde {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes girar-borde {
+  to {
+    --angulo-borde: 360deg;
+  }
+}
+
+@keyframes revelar-linea {
   from {
-    transform: scale(1);
+    transform: translateY(110%);
   }
   to {
-    transform: scale(1.12);
+    transform: none;
   }
+}
+
+@keyframes dibujar-linea {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes flotar {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, -30px) scale(1.15);
+  }
+  100% {
+    transform: translate(-30px, 25px) scale(0.9);
+  }
+}
+
+@keyframes reflejo {
+  to {
+    left: 130%;
+  }
+}
+
+@keyframes aparecer-error {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    max-height: 120px;
+  }
+}
+
+@keyframes despedir {
+  0% {
+    transform: none;
+    box-shadow: 0 0 0 rgba(74, 222, 128, 0);
+  }
+  45% {
+    transform: scale(1.02);
+    box-shadow: 0 0 40px rgba(74, 222, 128, 0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.96);
+    box-shadow: 0 0 0 rgba(74, 222, 128, 0);
+  }
+}
+
+@keyframes dibujar-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes avanzar-rejilla {
+  to {
+    transform: translate(40px, 40px);
+  }
+}
+
+/* Ciclo del escáner (6 s): 0-55 % escanea en rojo, 62-92 % acceso concedido en verde. */
+@keyframes barrer {
+  0% { top: 4%; opacity: 0; }
+  5% { opacity: 1; }
+  27% { top: 92%; }
+  52% { top: 4%; opacity: 1; }
+  58%, 100% { top: 4%; opacity: 0; }
+}
+
+@keyframes color-escaneo {
+  0%, 55% { border-color: var(--color-acento); }
+  62%, 92% { border-color: var(--color-exito); }
+  100% { border-color: var(--color-acento); }
+}
+
+@keyframes trazo-rostro {
+  0%, 55% { stroke: rgba(255, 255, 255, 0.35); }
+  62%, 92% { stroke: var(--color-exito); }
+  100% { stroke: rgba(255, 255, 255, 0.35); }
+}
+
+@keyframes punto-rostro {
+  0%, 15% { opacity: 0; transform: scale(0); fill: var(--color-acento); }
+  25%, 55% { opacity: 1; transform: scale(1); fill: var(--color-acento); }
+  62%, 90% { opacity: 1; transform: scale(1); fill: var(--color-exito); }
+  100% { opacity: 0; transform: scale(1); fill: var(--color-exito); }
+}
+
+@keyframes estado-verificando {
+  0%, 55% { opacity: 1; transform: none; }
+  60%, 95% { opacity: 0; transform: translateY(-6px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes estado-concedido {
+  0%, 56% { opacity: 0; transform: translateY(6px) scale(0.95); }
+  62%, 92% { opacity: 1; transform: none; }
+  97%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes onda {
+  from { opacity: 0.5; transform: scale(0.9); }
+  to { opacity: 0; transform: scale(1.7); }
+}
+
+@keyframes aviso-entrar {
+  from { opacity: 0; transform: translateY(16px) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes aviso-flotar {
+  from { translate: 0 -6px; }
+  to { translate: 0 8px; }
 }
 
 @keyframes sacudir {
@@ -759,27 +1229,14 @@ table.tabla {
 @media (max-width: 860px) {
   .contenedor-login {
     grid-template-columns: 1fr;
-    position: relative;
   }
 
-  .login-imagen {
-    position: absolute;
-    inset: 0;
-    padding: 0;
-  }
-
-  .login-lema {
+  .login-escena {
     display: none;
   }
 
   .login-panel {
-    position: relative;
-    z-index: 1;
     min-height: 100vh;
-  }
-
-  .formulario-login {
-    background: rgba(10, 11, 14, 0.72);
   }
 }
 
@@ -791,6 +1248,17 @@ table.tabla {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  /* Sin movimiento, la escena queda fija en un solo estado legible. */
+  .escaner-laser,
+  .escaner-ondas,
+  .estado.concedido {
+    display: none;
+  }
+
+  .estado.verificando {
+    animation: none;
   }
 }
 
