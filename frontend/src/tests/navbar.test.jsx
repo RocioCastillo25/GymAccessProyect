@@ -26,6 +26,10 @@ describe('Menú superior por rol', () => {
   it('muestra las opciones de administrador', () => {
     pintarConRol('administrador');
 
+    expect(screen.getByRole('img', { name: 'GymAccess' })).toHaveAttribute(
+      'src',
+      '/img/gymaccess-logo-horizontal.png'
+    );
     expect(screen.getByRole('link', { name: 'Usuarios' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Clientes' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Dashboard' })).toBeInTheDocument();

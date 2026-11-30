@@ -363,18 +363,14 @@ table.tabla {
 .navbar-marca {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  font-weight: 800;
-  font-size: 1rem;
-  letter-spacing: 0.02em;
-  color: var(--text-primary);
+  flex: 0 0 auto;
   white-space: nowrap;
 }
 
-.navbar-marca svg {
-  width: 22px;
-  height: 22px;
-  color: var(--color-acento);
+.navbar-marca img {
+  display: block;
+  width: 96px;
+  height: auto;
   flex-shrink: 0;
 }
 
@@ -675,17 +671,15 @@ table.tabla {
 }
 
 .login-logo {
-  width: 64px;
-  height: 64px;
+  width: 136px;
   margin-bottom: var(--espaciado-md);
 }
 
-/* El logo oficial es circular: la sombra sigue su forma y late suavemente. */
 .login-logo img {
   display: block;
   width: 100%;
-  height: 100%;
-  border-radius: 50%;
+  height: auto;
+  border-radius: 8px;
   box-shadow: 0 8px 24px var(--color-acento-brillo);
   animation: latido 2.8s ease-in-out infinite;
 }
