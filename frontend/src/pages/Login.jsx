@@ -64,10 +64,8 @@ export default function Login() {
             onSubmit={enviar}
             onAnimationEnd={terminarAnimacion}
           >
-            <div className="login-logo aparecer" style={{ '--orden': 0 }} aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round">
-                <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" />
-              </svg>
+            <div className="login-logo aparecer" style={{ '--orden': 0 }}>
+              <img src="/img/gymaccess-logo.png" alt="Logo de GymAccess" width="64" height="64" />
             </div>
             <h1 className="aparecer" style={{ '--orden': 1 }}>Iniciar sesión</h1>
             <p className="textosuave aparecer" style={{ '--orden': 2 }}>Sistema de Gestión para Gimnasio</p>

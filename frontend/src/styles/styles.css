@@ -675,13 +675,17 @@ table.tabla {
 }
 
 .login-logo {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border-radius: 16px;
+  width: 64px;
+  height: 64px;
   margin-bottom: var(--espaciado-md);
-  background: var(--color-acento);
+}
+
+/* El logo oficial es circular: la sombra sigue su forma y late suavemente. */
+.login-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
   box-shadow: 0 8px 24px var(--color-acento-brillo);
   animation: latido 2.8s ease-in-out infinite;
 }
