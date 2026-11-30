@@ -54,7 +54,7 @@ describe('Membresías', () => {
       await screen.findByRole('heading', { name: 'Tipos de membresía disponibles' })
     ).toBeInTheDocument();
     expect(screen.getAllByText('Mensual').length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/650\.00/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/\$650\.00/).length).toBeGreaterThan(0);
     expect(screen.getByText('Gestionar tipos')).toBeInTheDocument();
 
     fireEvent.click(screen.getAllByRole('button', { name: 'Usar este tipo' })[0]);

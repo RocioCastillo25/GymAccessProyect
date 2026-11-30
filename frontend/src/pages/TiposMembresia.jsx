@@ -7,6 +7,14 @@ import { useSesion } from '../context/SesionContext.jsx';
 
 const ESTADO_INICIAL = { nombre: '', descripcion: '', duracion: '', precio: '' };
 
+function formatearMoneda(valor) {
+  return Number(valor ?? 0).toLocaleString('es-MX', {
+    style: 'currency',
+    currency: 'MXN',
+    minimumFractionDigits: 2,
+  });
+}
+
 export default function TiposMembresia() {
   const { rol } = useSesion();
   const esAdministrador = rol === 'administrador';
@@ -153,7 +161,7 @@ export default function TiposMembresia() {
             </div>
 
             <div className="campo">
-              <label htmlFor="precio-tipo">Precio *</label>
+              <label htmlFor="precio-tipo">Precio (MXN) *</label>
               <input
                 id="precio-tipo"
                 type="number"
@@ -212,7 +220,7 @@ export default function TiposMembresia() {
                   <td>{tipo.nombre}</td>
                   {!esEntrenador && <td>{tipo.descripcion || '—'}</td>}
                   <td>{tipo.duracion}</td>
-                  {!esEntrenador && <td>{tipo.precio}</td>}
+                  {!esEntrenador && <td>{formatearMoneda(tipo.precio)}</td>}
                   {!esEntrenador && (
                     <td>
                       <span className={`etiqueta-estado ${tipo.estado}`}>{tipo.estado}</span>
