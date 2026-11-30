@@ -172,6 +172,47 @@ La configuración de CORS es opcional. Si se define `CORS_ORIGIN`, se aceptan un
 separados por comas, por ejemplo `CORS_ORIGIN=http://localhost:5173`. Si queda vacío, el entorno de
 desarrollo mantiene el comportamiento abierto.
 
+## Despliegue en Railway
+
+En producción se despliega un solo servicio: Express atiende la API bajo `/api` y, con
+`NODE_ENV=production`, también sirve el frontend compilado de `frontend/dist`. El `package.json`
+de la raíz define los scripts que usa Railway:
+
+| Script | Uso |
+|--------|-----|
+| `npm run build` | Instala las dependencias del backend y del frontend y compila el frontend |
+| `npm start` | Arranca el backend |
+| `npm run migrate` | Aplica las migraciones y crea el administrador inicial (ambos son reejecutables) |
+
+Pasos:
+
+1. Crear un proyecto en Railway con una base de datos **MySQL**.
+2. Agregar el repositorio de GitHub como servicio y dejar el **Root Directory** en `/`.
+3. En **Settings → Deploy**, poner `npm run migrate` como **Pre-deploy Command**.
+4. En **Variables**, definir:
+
+   ```text
+   DB_HOST=${{MySQL.MYSQLHOST}}
+   DB_PORT=${{MySQL.MYSQLPORT}}
+   DB_USER=${{MySQL.MYSQLUSER}}
+   DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+   DB_NAME=${{MySQL.MYSQLDATABASE}}
+   JWT_SECRET=<clave larga y aleatoria>
+   JWT_EXPIRES_IN=60m
+   NODE_ENV=production
+   FACIAL_UMBRAL=0.6
+   FACIAL_MAX_INTENTOS=3
+   VITE_FACIAL_MAX_INTENTOS=3
+   SEED_ADMIN_EMAIL=<correo del administrador>
+   SEED_ADMIN_PASSWORD=<contraseña de al menos 8 caracteres>
+   SEED_ADMIN_NAME=Administrador
+   ```
+
+   `PORT` la asigna Railway y `CORS_ORIGIN` no es necesaria porque la API y el frontend comparten
+   dominio.
+5. En **Settings → Networking**, generar un dominio público. El HTTPS que da Railway es necesario
+   para que el navegador permita usar la cámara del reconocimiento facial.
+
 ## Pruebas
 
 ```powershell
